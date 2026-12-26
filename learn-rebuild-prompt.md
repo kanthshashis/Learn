@@ -58,7 +58,7 @@ One repository: `backend/`, `frontend/`, `content/`, `docs/`, `deploy/`. Keep th
 
 ## 4. Screens
 
-Dark side menu in groups, a top bar with search (Ctrl+K), notices and the user. Every page starts with the same header: icon, title, one sentence, actions.
+Light side menu in groups, a top bar with search (Ctrl+K), notices and the user. Every page starts with the same header: icon, title, one sentence, actions.
 
 **Learn:** Home (level, weekly goals, today's case, assignments, "What do you want to do?"), Review a change, Practise cases, Courses, Learning paths, Team sessions.
 **My progress (private):** Achievements, Recall, My record.
@@ -177,9 +177,11 @@ Team report: active people each week, a funnel (joined, decided a case, finished
 
 Audience: experienced professionals. The feeling is a precise, calm work tool, structured and attractive, with clear hierarchy.
 
-- Dark navy side menu `#14213d`, page `#f4f6fa`, white cards, text `#17233b`, soft text `#52607a`, lines `#dce2ec`, radius 12 px.
-- One colour for each activity: review `#1d5bd0`, cases `#b34a06`, courses `#0a7065`, team sessions `#7a3a9c`, progress and administration `#3d4f73`. Good `#14713a`, bad `#c0261c`, warning `#8a5300`. Colour always has a meaning.
-- IBM Plex Sans for text, JetBrains Mono for code, both hosted with the site.
+- The idea is a reviewer's desk: page `#f8f8f7`, light side menu `#f0f0ee`, white cards, text `#1a1b1e`, soft text `#5a5c63`, lines `#e3e3e1`, radius 12 px for cards and 8 px for controls.
+- One accent, blue pencil `#1d4ed0`, for the main button, links and the one figure that matters. A yellow marker `#ffe45e` only for the line a person marked, where they are in a menu, what they earned and the rule to keep. Good `#14713a`, bad `#b8281f`, warning `#7d4e00`.
+- Code is the only dark object on a page (`#17181b`), with syntax colours, and large. Everything else is quiet.
+- Home opens with today's change, ready to decide. Similar things are rows, not grids of equal cards. No coloured icon tiles, no greeting, no button that floats over content.
+- Instrument Sans for text, JetBrains Mono for code, both hosted with the site. Weights 400 to 600.
 - An administrator can set the product name and one brand colour. Refuse a colour that is too light for white text.
 - Do not use: emoji, gradients, glass effects, glowing or robot images, labels in capitals, purple AI clichés, animation that runs by itself.
 - Plain English, short sentences. A button says what happens. Error messages say what to do next.

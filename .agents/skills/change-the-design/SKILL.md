@@ -7,7 +7,7 @@ description: Change how a screen looks or reads, or add a new screen. Use before
 
 1. Read `specs/design.md`. Use the tokens and the shared parts: `head`, `card1`, `stats`, `stepper`.
 2. Write one sentence: what does the person decide or do on this screen? Put that first. Move or remove the rest.
-3. Colour says which activity you are in. Green is good, red is a failure. Do not use them for decoration.
+3. One accent, and the marker only for what a person marked or where they are. Green is good, red is a failure. Code is the only dark object.
 4. Words: plain English, short sentences, a button says what happens.
 5. Look at the real screen at 1440, 900 and 390 wide. Fix the two weakest things. Look again.
 6. Check: keyboard and visible focus, contrast of 4.5 to 1, reduced motion, the longest title, an empty list, no AI model, and a custom brand colour (Settings).

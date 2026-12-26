@@ -23,7 +23,6 @@ Shown as planned on the Integrations page: pull requests, team chat, staff direc
 ## Smaller things
 - Answers from the server arrive in one piece. Stream them, so that long drafts show progress.
 - A second supplier when the first one fails.
-- Serve the fonts from the site itself.
 - `app.js` is long. Split it by screen when you next change it a lot.
 - The review course has its own older format. Move it to `content/courses/`.
 - The database password, backups and a plan to delete a person's data are needed with step 4.

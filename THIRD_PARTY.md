@@ -3,7 +3,7 @@
 | What | Where | Licence |
 |---|---|---|
 | Lucide icons | inside `web/index.html` | ISC |
-| IBM Plex Sans, JetBrains Mono | loaded from Google Fonts | SIL Open Font License 1.1 |
+| Instrument Sans, JetBrains Mono | `web/fonts/`, with their licences | SIL Open Font License 1.1 |
 | Skills `grilling` and `adversarial-review` | `.agents/skills/` | MIT, in each folder |
 | JUnit, Playwright, pytest | tests only | EPL 2.0, Apache 2.0, MIT |
 

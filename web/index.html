@@ -8,11 +8,7 @@
       name="description"
       content="Learning platform for organisations: courses, decision cases, learning paths, team sessions, a content studio, reports and administration, with any AI model."
     />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
-    />
+    <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/app.css" />
   </head>
   <body data-theme="1" data-sec="">
@@ -333,8 +329,9 @@
         <button class="ib" data-a="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" id="mbtn">
           <svg class="ic" aria-hidden="true"><use href="#i-menu" /></svg></button
         ><button id="srch" data-e="find">
-          <svg class="ic" aria-hidden="true"><use href="#i-search" /></svg><span>Search courses, cases and pages</span
-          ><kbd>Ctrl K</kbd></button
+          <svg class="ic" aria-hidden="true"><use href="#i-search" /></svg><span>Search</span><kbd>Ctrl K</kbd></button
+        ><button id="askb" class="aio" data-a="coach" aria-label="Ask the coach">
+          <svg class="ic" aria-hidden="true"><use href="#i-message-circle" /></svg><span>Ask the coach</span></button
         ><label class="rl"
           ><span>Preview as</span
           ><select id="rsel" aria-label="Preview the site as this role"></select></label
@@ -352,9 +349,6 @@
         <button data-a="reset">Clear my progress</button>
       </footer>
     </div>
-    <button id="askb" class="aio" data-a="coach">
-      <svg class="ic" aria-hidden="true"><use href="#i-message-circle" /></svg>Ask the coach
-    </button>
     <dialog id="find" aria-label="Search">
       <div>
         <label for="fin" class="vh">Search</label

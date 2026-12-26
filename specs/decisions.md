@@ -12,10 +12,11 @@ Settled points and the reason. To reopen one, bring a new fact. Add new decision
 | 6 | Nothing implies measured results before a pilot has run | Nobody has used it yet. One false number ends the trust of a sponsor |
 | 7 | AI drafts are labelled, and a second person approves all content | Models are sometimes wrong and always sound sure |
 | 8 | The reviewers quote a real line, or their claim is dropped | The site checks each quote against the text, so invented code never reaches the person |
-| 9 | Design: a structured portal with a dark side menu, white cards and one colour for each activity | Chosen by the owner after several other looks (red and white, black and red, one big "decision" page) were rejected as unclear or unattractive |
+| 9 | ~~Dark side menu and one colour for each activity~~ Replaced by 16 | It looked like a template: five accents, icon tiles and equal cards |
 | 10 | No supplier name in the product. Any AI model must work | The company must be free to choose and change |
 | 11 | The key and the model names live on the server | A key in the browser is public. A browser must not choose an expensive model |
 | 12 | Plain JavaScript without a framework or build step | One person can run and change it today. Look at this again when several people work on the screens at the same time |
 | 13 | The server has no runtime libraries | Quick to run and to approve. This ends when the database is connected |
 | 14 | Gemini is called in its own format, others in the chat completions format | Google recommends its own format for new code. Most other services accept chat completions |
 | 15 | One `AGENTS.md` for all AI tools. Copies for each tool are generated | Several instruction files drift apart |
+| 16 | Design: a reviewer's desk. One accent, a yellow marker, and code as the only rich object. Home opens with today's change | The owner asked for a design that does not look AI-made. This look comes from what the product does |

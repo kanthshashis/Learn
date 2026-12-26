@@ -75,11 +75,6 @@ const ENTERPRISE = X => {
     ['Rule keeper', 'Collect five rules', 'file-text', F.rules, 5],
     ['Teacher', 'Publish one case or course', 'pencil', F.pub, 1],
   ];
-  const ring = (p, big, small, size = 132) => {
-    const r = 54,
-      c = 2 * Math.PI * r;
-    return `<div class="ring" style="width:${size}px"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${r}"/><circle class="on" cx="64" cy="64" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.max(0.015, Math.min(1, p)))}"/></svg><p><b>${big}</b>${small}</p></div>`;
-  };
   const quests = F => {
     const S = X.S(),
       D = X.due().length;
@@ -114,7 +109,7 @@ const ENTERPRISE = X => {
       got = G.filter(b => b[3] >= b[4]).length,
       mx = Math.max(...B.map(b => b[1]), 1);
     return `<div class="page">${head('me', 'Achievements', 'Your own progress. Nobody else can see this page.', `<button class="b w" data-e="share">${ic('copy')}Copy a summary</button>`)}
-<section class="hero"><div class="h1x">${ring(L.p, xp, 'points')}<div><p>Level ${L.i + 1} of ${LV.length}</p><h2>${L.name}</h2><p>${L.next ? `${L.left} points to ${L.next}` : 'You reached the highest level.'}</p></div></div><ol class="lv1">${LV.map((l, i) => `<li class="${i < L.i ? 'done' : i === L.i ? 'now' : ''}"><i>${i < L.i ? ic('check') : i + 1}</i><b>${l[0]}</b><span>${l[1]}</span></li>`).join('')}</ol></section>
+<section class="card lvc"><div class="lvh"><div><p class="soft">Level ${L.i + 1} of ${LV.length}</p><h2>${L.name}</h2></div><p><b>${xp}</b> ${xp === 1 ? 'point' : 'points'}</p><p class="soft">${L.next ? `${L.left} more to ${L.next}` : 'You reached the highest level'}</p></div><ol class="lv1">${LV.map((l, i) => `<li class="${i < L.i ? 'done' : i === L.i ? 'now' : ''}"><i>${i < L.i ? ic('check') : i + 1}</i><b>${l[0]}</b><span>${l[1]}</span></li>`).join('')}</ol></section>
 <div class="two even"><div>${card1(
       'Skill map',
       `<p class="soft">Each topic has four steps: read half, decide two cases, show good judgement, use it at work.</p><div class="skm">${
@@ -231,7 +226,7 @@ ${card1(
     `<div class="scroll"><table class="heat"><thead><tr><th scope="col">Team</th>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${r[1].map((v, i) => (v === null ? '<td class="na">Hidden</td>' : `<td data-tip="${r[0]}, ${cols[i]}: ${v}%" style="--v:${Math.round(6 + v * 0.56)}%">${v}</td>`)).join('')}</tr>`).join('')}</tbody></table></div><p class="lg"><span>0%</span><i></i><span>100%</span> Share of the steps in a topic that the team has finished</p>`;
   const STAGE = ['Joined', 'Decided a case', 'Finished a course', 'Passed a lab', 'Used it at work'];
   const funnel = F =>
-    `<div class="hbars">${F.map((v, i) => `<div data-tip="${STAGE[i]}: ${v} of ${F[0]} people"><span>${STAGE[i]}</span><i><u style="width:${(v / F[0]) * 100}%"></u></i><b>${v}</b></div>`).join('')}</div>`;
+    `<div class="hbars fun">${F.map((v, i) => `<div data-tip="${STAGE[i]}: ${v} of ${F[0]} people"><span>${STAGE[i]}</span><i><u style="width:${(v / F[0]) * 100}%"></u></i><b>${v}</b></div>`).join('')}</div>`;
   /* season: teams move along a road by taking part, never by being right */
   const season = (D, mine) => {
     const L = D.map(d => ({
@@ -279,7 +274,7 @@ ${stats([
   [d.F[3], 'passed a lab'],
   [d.F[4], 'used it at work'],
 ])}
-<div class="two even"><div>${card1('People active each week', line(W, Math.max(...W, 4) + 1, 'People active each week', 'people'))}</div><div>${card1('How far the team has come', funnel(d.F))}</div></div>
+<div class="two main"><div>${card1('People active each week', line(W, Math.max(...W, 4) + 1, 'People active each week', 'people'))}</div><div>${card1('How far the team has come', funnel(d.F))}</div></div>
 ${org().board ? card1('Season road', `<p class="soft">Teams move forward when people take part and use a skill at work. Right or wrong answers don't count here.</p>${season(D, t)}`) : ''}
 <div class="two even"><div>${card1('Topics', `<div class="hbars">${d.top.map((v, i) => (COURSES[i] ? `<div data-tip="${SHORT[COURSES[i].id]}: ${v}%"><span>${SHORT[COURSES[i].id]}</span><i><u style="width:${v}%"></u></i><b>${v}%</b></div>` : '')).join('')}</div>`)}</div><div>${card1('What to do next', `<div class="qst">${low.map(c => `<a href="#${c.id}"><span class="tile sm1">${ic(CIC[c.id] || 'layers')}</span><span><b>Work on ${SHORT[c.id]}</b><small>The team has finished the least here. Start with one case together.</small></span></a>`).join('')}<a href="#fridays"><span class="tile sm1">${ic('users-round')}</span><span><b>Run a 20-minute session</b><small>Talking about a real outage helps people who have not started.</small></span></a></div>`)}${card1('What you do not see', '<p>Names, scores and single answers stay private. If you need to help one person, ask them.</p>')}</div></div></div>`;
   };
@@ -303,7 +298,7 @@ ${stats([
   [F[3], 'passed a lab'],
   [F[4], 'used it at work'],
 ])}
-<div class="two even"><div>${card1('People active each week', line(W, Math.ceil(Math.max(...W) / 25) * 25, 'People active each week', 'people'))}</div><div>${card1('From joining to using it at work', `${funnel(F)}<p class="sm soft">The biggest step is from a passed lab to real work. Ask teams to plan project time in the sprint.</p>`)}</div></div>
+<div class="two main"><div>${card1('People active each week', line(W, Math.ceil(Math.max(...W) / 25) * 25, 'People active each week', 'people'))}</div><div>${card1('From joining to using it at work', `${funnel(F)}<p class="sm soft">The biggest step is from a passed lab to real work. Ask teams to plan project time in the sprint.</p>`)}</div></div>
 ${org().board ? card1('Season road', `<p class="soft">Progress by team, by taking part. It is not a ranking of skill.</p>${season(D)}`) : ''}
 ${card1(
   'Topics by team',
@@ -532,8 +527,8 @@ ${card1(
     const B = {
       '': `<div class="two"><div>${card1(
         'Name and colour',
-        `<div class="fgrid">${bind('org', 'product', 'Name of the site')}${bind('org', 'company', 'Name of the company')}</div><fieldset class="lst"><legend>Main colour</legend><div class="acc"><button data-e="acc" data-v="" aria-pressed="${!O.accent}">One colour for each activity</button>${[
-          ['#1d5bd0', 'Blue'],
+        `<div class="fgrid">${bind('org', 'product', 'Name of the site')}${bind('org', 'company', 'Name of the company')}</div><fieldset class="lst"><legend>Main colour</legend><div class="acc"><button data-e="acc" data-v="" aria-pressed="${!O.accent}">Blue pencil, the standard</button>${[
+          ['#24408f', 'Navy'],
           ['#0a7065', 'Teal'],
           ['#7a3a9c', 'Purple'],
           ['#b34a06', 'Orange'],
@@ -715,7 +710,7 @@ ${card1(
     $('nav1').innerHTML = MENU()
       .map(
         ([h, L]) =>
-          `${h ? `<h2>${h}</h2>` : ''}${L.map(x => `<a href="#${x[0]}" ${x[3] ? `data-sec="${x[3]}"` : ''} ${x[0] === on ? 'aria-current="page"' : ''}>${ic(x[1])}${x[2]}${x[0] === 'recall' && X.due().length ? `<b class="nd">${X.due().length}</b>` : x[0] === 'queue' && ST.items().some(i => i.st === 'review') ? `<b class="nd">${ST.items().filter(i => i.st === 'review').length}</b>` : ''}</a>`).join('')}`,
+          `${h ? `<h2>${h}</h2>` : ''}${L.map(x => `<a href="#${x[0]}" ${x[3] ? `data-sec="${x[3]}"` : ''} ${x[0] === on ? 'aria-current="page"' : ''}>${ic(x[1])}<span>${x[2]}</span>${x[0] === 'recall' && X.due().length ? `<b class="nd">${X.due().length}</b>` : x[0] === 'queue' && ST.items().some(i => i.st === 'review') ? `<b class="nd">${ST.items().filter(i => i.st === 'review').length}</b>` : ''}</a>`).join('')}`,
       )
       .join('');
     $('rsel').innerHTML = Object.entries(DB.ROLES)
@@ -772,31 +767,25 @@ ${card1(
   };
 
   /* ---- home extras ---- */
-  const hero = () => {
-    const { F, xp, L } = me(),
-      T = myTasks(),
-      n = DB.me().name.split(' ')[0],
-      G = org().game;
-    return `<section class="hero"><div class="h1x">${G ? ring(L.p, L.i + 1, 'level', 112) : ''}<div><h1 tabindex="-1">Hello, ${esc(n)}</h1><p>${G ? `${L.name}, ${xp} points. ${L.next ? `${L.left} more to become ${/^[AO]/.test(L.next) ? 'an' : 'a'} ${L.next}.` : ''}` : 'What do you want to do today?'}</p></div></div>${
-      G
-        ? `<div class="hq">${quests(F)
-            .map(
-              q =>
-                `<a href="#${q[3]}" class="${q[1] >= q[2] ? 'done' : ''}">${ic(q[1] >= q[2] ? 'check' : q[4])}<span>${q[0]}</span><b>${Math.min(q[1], q[2])}/${q[2]}</b></a>`,
-            )
-            .join('')}</div>`
-        : ''
-    }</section>${
-      T.length
-        ? card1(
-            'Assigned to your team',
-            T.map(a => {
-              const x = aName(a);
-              return `<a class="li" href="#${x[2]}"><span class="tile sm1">${ic('calendar')}</span><span><b>${x[1]}</b><br><small class="soft">${esc(a.why)}</small></span><em>By ${ST.day(a.due)}</em></a>`;
-            }).join(''),
-          )
-        : ''
-    }`;
+  const tasks = () => {
+    const T = myTasks();
+    return T.length
+      ? card1(
+          'Assigned to your team',
+          T.map(a => {
+            const x = aName(a);
+            return `<a class="nxt" href="#${x[2]}">${ic('calendar')}<span><b>${x[1]}</b><small>${esc(a.why)}</small></span><em>By ${ST.day(a.due)}</em></a>`;
+          }).join(''),
+        )
+      : '';
+  };
+  const week = () => {
+    if (!org().game) return '';
+    const { F, xp, L } = me();
+    return card1(
+      'This week',
+      `${questHtml(F)}<p class="lvn"><a href="#achievements">${L.name}, ${P1(xp, 'point')}</a>${L.next ? `<span>${L.left} to ${L.next}</span>` : ''}</p>`,
+    );
   };
 
   const csv = R =>
@@ -921,7 +910,7 @@ ${card1(
     acc: v => {
       org().accent = v;
       DB.save('org');
-      DB.log('Changed the main colour', v || 'One for each activity');
+      DB.log('Changed the main colour', v || 'Blue pencil');
       X.paint();
       redraw(`[data-e=acc][data-v="${v}"]`);
     },
@@ -1166,5 +1155,5 @@ ${card1(
     }
     return null;
   };
-  return { view, shell, hero, notes };
+  return { view, shell, tasks, week, notes };
 };

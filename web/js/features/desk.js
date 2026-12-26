@@ -14,7 +14,7 @@ const DESK = (() => {
           ? esc(norm.slice(0, at)) + `<span class="q ${tone}">${esc(quote)}</span>` + esc(norm.slice(at + quote.length))
           : quote
             ? `<span class="q ${tone}">${esc(s)}</span>`
-            : esc(s) || ' ';
+            : KIT.hl(s) || ' ';
     return `<${tag} class="lr ${/^\+/.test(l) ? 'add' : /^-/.test(l) ? 'del' : ''} ${cls}" data-n="${n}" ${attr}><i>${n}</i><span style="--in:${t.length - s.length}">${body}</span></${tag}>`;
   };
   const sheet = (code, facts, f, top = '') =>

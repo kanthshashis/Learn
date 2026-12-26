@@ -114,3 +114,15 @@ def test_json_is_found_in_a_chatty_answer(visit):
     assert s.page.evaluate(parse, '[{"a": 1}]') == [{"a": 1}]
     for broken in ("no JSON", '{"a": "cut off', "{}"):
         assert s.page.evaluate(parse, broken) == "invalid_json"
+
+
+@pytest.mark.parametrize("size", ["desktop", "phone"])
+def test_home_starts_with_a_decision(visit, size):
+    s = visit(size)
+    assert "Would you approve it?" in s.page.inner_text("main")
+    s.page.click('[data-a=cl][data-v="2"]')
+    s.page.click("[data-a=gut][data-v=B]")
+    s.page.click(".opts button >> nth=0")
+    s.page.click("[data-a=bet] >> nth=1")
+    s.page.wait_for_selector(".res1 h2")
+    assert s.page.evaluate("location.hash").startswith("#case-")

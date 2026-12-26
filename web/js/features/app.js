@@ -111,8 +111,8 @@
     cost: 'cloud',
   };
   /* Every page starts the same way: where you are, what this is, what you can do. */
-  const head = (sec, title, sub, acts = '', crumb = '', icon = SEC[sec]) =>
-    `<header class="ph">${icon ? `<span class="tile">${ic(icon)}</span>` : ''}<div class="pt1">${crumb ? `<p class="crumb">${crumb}</p>` : ''}<h1 tabindex="-1">${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${acts ? `<div class="pa">${acts}</div>` : ''}</header>`;
+  const head = (sec, title, sub, acts = '', crumb = '') =>
+    `<header class="ph"><div class="pt1">${crumb ? `<p class="crumb">${crumb}</p>` : ''}<h1 tabindex="-1">${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${acts ? `<div class="pa">${acts}</div>` : ''}</header>`;
   const stepper = (L, on) =>
     `<ol class="stepper" aria-label="Steps">${L.map((x, i) => `<li class="${i < on ? 'done' : i === on ? 'now' : ''}" ${i === on ? 'aria-current="step"' : ''}><span>${i < on ? ic('check') : i + 1}</span>${x}</li>`).join('')}</ol>`;
   const card1 = (title, body, cls = '', act = '') =>
@@ -242,7 +242,7 @@
     let part = '';
     const li = (h, a, b, d) =>
       `<a class="li ${d ? 'done' : ''}" href="#${h}"><span class="dot">${d ? ic('check') : ''}</span><span>${a}</span><em>${b}</em></a>`;
-    return `<div class="page">${head('learn', c.name, c.line, `<a class="b" href="#${to}">${lbl}</a>${m[0] ? '' : `<a class="b w" href="#${c.id}-lab">Try the lab first</a>`}`, '<a href="#courses">Courses</a>', CIC[c.id] || 'layers')}${stepper([`Read ${L.length} chapters`, 'Pass the lab', 'Do it in your own code', 'Measure it'], m[2] ? 4 : m[1] ? 3 : m[0] ? 2 : n === L.length ? 1 : 0)}
+    return `<div class="page">${head('learn', c.name, c.line, `<a class="b" href="#${to}">${lbl}</a>${m[0] ? '' : `<a class="b w" href="#${c.id}-lab">Try the lab first</a>`}`, '<a href="#courses">Courses</a>')}${stepper([`Read ${L.length} chapters`, 'Pass the lab', 'Do it in your own code', 'Measure it'], m[2] ? 4 : m[1] ? 3 : m[0] ? 2 : n === L.length ? 1 : 0)}
 <div class="two"><div>${card1(
       'Chapters',
       L.map((l, i) => {
@@ -354,7 +354,7 @@ ${l.src.length ? `<h3>Sources</h3><ul class="sm">${l.src.map(s => `<li><a href="
       hitAll = D.flatMap(d => d.l),
       aiN = D.filter(d => d.ai).length;
     const cls = n => (!done ? '' : f.includes(n) ? (hitAll.includes(n) ? 'hit' : 'bad') : hitAll.includes(n) ? 'miss' : '');
-    let h = `<div class="pr">${B.code.map((t, i) => `<button data-a="flag" data-v="${i + 1}" class="${cls(i + 1)}" ${done || !t.trim() ? 'disabled' : `aria-pressed="${f.includes(i + 1)}"`} aria-label="Line ${i + 1}: ${esc(t.trim()).replace(/"/g, '&quot;')}"><i>${i + 1}</i>${esc(t)}</button>`).join('')}</div>`;
+    let h = `<div class="pr">${B.code.map((t, i) => `<button data-a="flag" data-v="${i + 1}" class="${cls(i + 1)}" ${done || !t.trim() ? 'disabled' : `aria-pressed="${f.includes(i + 1)}"`} aria-label="Line ${i + 1}: ${esc(t.trim()).replace(/"/g, '&quot;')}"><i>${i + 1}</i><span>${KIT.hl(t)}</span></button>`).join('')}</div>`;
     if (!done)
       return (
         h +
@@ -686,7 +686,7 @@ java -cp out lab.Check yourturn
   let tick;
   let play = {}; /* the choice being made now */
   /* The decision, in three short steps: approve or block, why, how sure. */
-  const decide = k => {
+  const decide = (k, home = 0) => {
     const c = caseBy(k),
       g = play.g,
       p = play.p,
@@ -703,7 +703,7 @@ java -cp out lab.Check yourturn
         : p === undefined
           ? `<h2>${g === 'A' ? 'You approve it. Why?' : 'You block it. Why?'}</h2><div class="opts">${L.map(i => `<button data-a="why" data-v="${i}">${esc(bare(c.o[i]))}</button>`).join('')}</div><button class="t" data-a="gut" data-v="">Change my mind</button>`
           : `<h2>How sure are you?</h2><p class="soft">${play.solo ? (g === 'A' ? 'You approve it.' : 'You block it.') : `Your answer: ${esc(bare(c.o[p]))}`}</p><div class="seg">${SURE.map(([n, t]) => `<button data-a="bet" data-v="${k}:${n}"><b>${n}%</b>${t}</button>`).join('')}</div><p class="sm soft">Be honest. Only you see this.</p><button class="t" data-a="${play.solo ? 'gut' : 'why'}" data-v="">Change my answer</button>`;
-    return `<div class="page dec" data-k="${k}">${head('practise', esc(c.t), 'A code change is waiting for your review. Decide, then see what it does in production.', `<a class="b w" href="#case-${id}-squad">Play as a squad</a>`, `<a href="#cases">Cases</a> / ${topicName(k, c)}`)}${stepper(['Decide', 'Give the reason', 'Say how sure you are', 'See what happens'], at)}<div class="two">${DESK.sheet(c.code.trim(), c.ctx, n => ({ tag: 'button', cls: play.ln === n ? 'mark' : '', attr: `data-a="cl" data-v="${n}" aria-pressed="${play.ln === n}"` }), c.gen ? '<span class="chip1 warn">AI draft, not checked</span>' : '')}<aside class="card panel dock dr" aria-live="polite">${side}<div class="help aio"><button class="b w" data-a="askln">${ic('message-circle')}Ask the coach${play.ln ? ` about line ${play.ln}` : ' for a hint'}</button></div></aside></div></div>`;
+    return `<div class="page dec" data-k="${k}">${head('practise', esc(c.t), 'Someone wants to merge this change. Decide, then see what it does in production.', `<a class="b w" href="#case-${id}-squad">Play as a squad</a>`, home ? `Today's change, ${topicName(k, c)}, about five minutes` : `<a href="#cases">Cases</a> / ${topicName(k, c)}`)}${stepper(['Decide', 'Give the reason', 'Say how sure you are', 'See what happens'], at)}<div class="two">${DESK.sheet(c.code.trim(), c.ctx, n => ({ tag: 'button', cls: play.ln === n ? 'mark' : '', attr: `data-a="cl" data-v="${n}" aria-pressed="${play.ln === n}"` }), c.gen ? '<span class="chip1 warn">AI draft, not checked</span>' : '')}<aside class="card panel dock dr" aria-live="polite">${side}<div class="help aio"><button class="b w" data-a="askln">${ic('message-circle')}Ask the coach${play.ln ? ` about line ${play.ln}` : ' for a hint'}</button></div></aside></div>${home || ''}</div>`;
   };
   const liveView = (k, c) => {
     const v = (S.live || {})[k];
@@ -748,7 +748,7 @@ ${L ? card1(esc(L.end), `<p class="soft">${mode === 'held' ? 'This is what it wo
           .map(i => opt(c.o[i], i))
           .join('')}</details>`,
       )}</div></div>
-<div class="two even"><div>${c.fix ? card1('A better version', code('The fix', c.fix)) : ''}</div><div>${card1('Leave with a rule', `<p class="rule">${esc(c.rule)}</p><div class="row">${c.gen ? `<button class="b" data-a="checked" data-v="${k}">I checked this case</button>` : `<button class="b" data-a="rule" data-v="${k}" ${S.rules.includes(c.rule) ? 'disabled' : ''}>${S.rules.includes(c.rule) ? 'In your rules file' : 'Add to my rules file'}</button>`}<button class="b w" data-a="dare" data-v="${k}">Challenge a colleague</button>${isOwn(k) && !c.gen && DB.can('suggest') ? `<button class="b w" data-e="suggest" data-v="${k}">Suggest it for the library</button>` : ''}</div>`)}</div></div>
+<div class="two even"><div>${c.fix ? card1('A better version', code('The fix', c.fix)) : ''}</div><div>${card1('Leave with a rule', `<p class="rule"><span>${esc(c.rule)}</span></p><div class="row">${c.gen ? `<button class="b" data-a="checked" data-v="${k}">I checked this case</button>` : `<button class="b" data-a="rule" data-v="${k}" ${S.rules.includes(c.rule) ? 'disabled' : ''}>${S.rules.includes(c.rule) ? 'In your rules file' : 'Add to my rules file'}</button>`}<button class="b w" data-a="dare" data-v="${k}">Challenge a colleague</button>${isOwn(k) && !c.gen && DB.can('suggest') ? `<button class="b w" data-e="suggest" data-v="${k}">Suggest it for the library</button>` : ''}</div>`)}</div></div>
 ${c.gen ? '' : liveView(k, c)}</div>`;
     }
     return `<div class="page"><p class="crumb"><a href="#cases">Cases</a> / Squad session</p>${squad ? '' : `<h1 tabindex="-1" style="margin:14px 0 10px;${ok ? '' : 'color:var(--hot)'}">${ok ? 'Good decision.' : 'Not this time.'}</h1><p class="lead" style="margin:0 0 34px"><b>${signed(pts(ok, me.s))} points.</b> You said ${me.s}% sure.${c.ai !== undefined ? ` The scripted AI was ${c.ai === c.a ? 'right' : 'wrong'} and gets ${signed(pts(c.ai === c.a, 80))}.` : ''}</p>`}<div class="half" style="margin-top:14px"><div><${squad ? 'h1' : 'h2'} tabindex="-1" style="font-size:clamp(28px,3vw,40px)">${esc(c.t)}</${squad ? 'h1' : 'h2'}><p class="lead">${esc(c.ctx)}</p>${code(c.nr ? 'The change (not run)' : 'The change', c.code)}</div>
@@ -925,22 +925,24 @@ ${card1('Is it working?', `<p class="soft">These pass marks were set before the 
         role = S.role || 'dev',
         tc = k === null ? null : caseBy(String(k));
       const act = (sec, h, t, p, m) =>
-        `<a class="card act1" data-sec="${sec}" href="#${h}"><span class="tile">${ic(SEC[sec])}</span><strong>${t}</strong><span>${p}</span><em>${ic('clock')}${m}</em></a>`;
+        `<a class="nxt" href="#${h}">${ic(SEC[sec])}<span><b>${t}</b><small>${p}</small></span><em>${m}</em></a>`;
       const bar = (t, n, of, h) =>
         `<a class="pg" href="#${h}"><span>${t}</span><b>${n} of ${of}</b><i class="bar"><i style="width:${Math.min(100, (n / of) * 100)}%"></i></i></a>`;
-      return `<div class="page">${ENT.hero()}<h2 class="hh">What do you want to do?</h2>
-<div class="g4">${act('review', 'trial', 'Review a change', 'Two AI reviewers look for problems. You judge what is real.', '10 minutes')}${act('practise', 'cases', 'Practise on a case', 'Approve or block a small change, then see what it does.', '5 minutes')}${act('learn', 'courses', 'Take a course', `${COURSES.length} ${COURSES.length === 1 ? 'course' : 'courses'}. Each one ends in your own work.`, '2 to 8 hours')}${act('team', 'fridays', 'Run a team session', 'Discuss a real outage with your squad.', '20 minutes')}</div>
-<div class="two">${`<section class="card tdy" data-sec="practise"><div class="ct1"><h2>${tc ? "Today's case" : 'Every case is done'}</h2><a href="#cases">All cases</a></div>${tc ? `<h3>${esc(tc.t)}</h3><p>${esc(tc.ctx)}</p><pre class="peek" aria-hidden="true">${esc(tc.code.trim().split('\n').slice(0, 5).join('\n'))}</pre><a class="b" href="#today">Would you approve it?</a>` : '<p>Write the next one from your own work.</p><a class="b" href="#case-new">Write a case</a>'}</section>`}
-${card1('Your progress', `${bar('Cases decided', P.length, allCases().filter(x => !isOwn(x[0])).length, 'cases')}${bar('Chapters read', ch, all, 'courses')}${bar('Labs passed', COURSES.filter(c => marks(c)[0]).length, COURSES.length, 'record')}<div class="nx1">${mine ? `<p>Continue <b>${mine.name}</b></p><a class="b w" href="#${next(mine)[0]}">${next(mine)[1]}</a>` : D ? `<p><b>${D} ${D === 1 ? 'question is' : 'questions are'}</b> ready to recall.</p><a class="b w" href="#recall">Recall now</a>` : '<p>New here? Follow a path that fits your role.</p><a class="b w" href="#paths">See the paths</a>'}</div>`)}</div>
+      const go = mine
+        ? act('learn', next(mine)[0], `Continue ${mine.name}`, next(mine)[1], `${read(mine)} of ${mine.lessons.length} chapters`)
+        : D
+          ? act('track', 'recall', 'Recall what you learned', `${D} ${D === 1 ? 'question is' : 'questions are'} ready`, '2 minutes')
+          : act('learn', 'paths', 'Follow a learning path', 'Courses and cases in order, for your role', 'Your pace');
+      const rest = `${ENT.tasks()}<div class="two hm"><div><section class="card"><div class="ct1"><h2>More to do</h2><a href="#cases">All cases</a></div>${go}${act('review', 'trial', 'Review a change of your own', 'Two AI reviewers look for problems, and you judge what is real', '10 minutes')}${act('learn', 'courses', 'Take a course', `${COURSES.length} ${COURSES.length === 1 ? 'course' : 'courses'}, and each one ends in your own work`, '2 to 8 hours')}${act('team', 'fridays', 'Run a team session', 'Argue about a real outage with your squad', '20 minutes')}</section></div><div>${ENT.week()}${card1('Your progress', `${bar('Cases decided', P.length, allCases().filter(x => !isOwn(x[0])).length, 'cases')}${bar('Chapters read', ch, all, 'courses')}${bar('Labs passed', COURSES.filter(c => marks(c)[0]).length, COURSES.length, 'record')}`)}</div></div>
 <section class="card uc"><div class="ct1"><h2>When to use it</h2><div class="tabs" role="group" aria-label="Your role">${ROLES1.map(x => `<button data-a="role" data-v="${x[0]}" aria-pressed="${role === x[0]}">${x[1]}</button>`).join('')}</div></div><div class="uch"><span>When this happens</span><span>Do this</span><span>You get</span></div>${ROLES1.find(
         x => x[0] === role,
       )[2]
-        .map(
-          u =>
-            `<a class="ucr" data-sec="${u[1]}" href="#${u[2]}"><span>${u[0]}</span><span class="do"><span class="tile">${ic(SEC[u[1]])}</span>${u[3]}</span><span>${u[4]}</span></a>`,
-        )
+        .map(u => `<a class="ucr" href="#${u[2]}"><span>${u[0]}</span><span class="do">${u[3]}</span><span>${u[4]}</span></a>`)
         .join('')}</section>
-${card1('How it works', `<ol class="how"><li><b>You decide first</b><p>Approve or block a change before you see any answer.</p></li><li><b>You see what breaks</b><p>A step-by-step picture shows what happens in production.</p></li><li><b>You keep a rule</b><p>Each case ends in one rule that you can add to your repository.</p></li><li><b>You use it at work</b><p>Every course ends with a project in your own code.</p></li></ol>`)}</div>`;
+${card1('How it works', `<ol class="how"><li><b>You decide first</b><p>Approve or block a change before you see any answer.</p></li><li><b>You see what breaks</b><p>A step-by-step picture shows what happens in production.</p></li><li><b>You keep a rule</b><p>Each case ends in one rule that you can add to your repository.</p></li><li><b>You use it at work</b><p>Every course ends with a project in your own code.</p></li></ol>`)}`;
+      return tc
+        ? decide(String(k), rest)
+        : `<div class="page">${head('practise', 'Every case is done', 'Write the next one from your own work.', '<a class="b" href="#case-new">Write a case</a>')}${rest}</div>`;
     },
     recall: () => recallView(),
     trial: () => trialView(),
@@ -1645,7 +1647,7 @@ ${src.slice(0, 14000)}
     const h = location.hash.slice(1) || 'home',
       q = h.match(/^case-(u?\d+)/),
       tc = todayCase(),
-      k = q ? (q[1][0] === 'u' ? q[1] : String(+q[1] - 1)) : h === 'today' && tc !== null ? String(tc) : null,
+      k = q ? (q[1][0] === 'u' ? q[1] : String(+q[1] - 1)) : (h === 'today' || h === 'home') && tc !== null ? String(tc) : null,
       c = k !== null && caseBy(k),
       m = h.match(/^([a-z]+)-(\w+)$/),
       co = m && course(m[1]);
