@@ -1,0 +1,20 @@
+# systemd service for one Linux server. Copy to /etc/systemd/system/learn.service
+[Unit]
+Description=Learn
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=learn
+WorkingDirectory=/opt/learn
+# Keys only, one KEY=value on each line. Owner root, mode 600.
+EnvironmentFile=-/etc/learn/keys.env
+ExecStart=/usr/bin/java -jar /opt/learn/learn-server.jar /etc/learn/learn.properties
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

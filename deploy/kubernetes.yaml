@@ -1,0 +1,42 @@
+# kubectl create secret generic learn-keys --from-literal=OPENAI_API_KEY=...
+# kubectl apply -f deploy/kubernetes.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: learn }
+data:
+  LLM_PROVIDER: openai
+  LLM_MODEL: your-model-name
+  AUTH_HEADER: X-Forwarded-User
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: learn }
+spec:
+  # One copy only: the daily AI limit is counted in memory until the database is connected.
+  replicas: 1
+  selector: { matchLabels: { app: learn } }
+  template:
+    metadata: { labels: { app: learn } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: learn
+          image: registry.example.com/learn:0.1.0
+          ports: [{ containerPort: 8080 }]
+          envFrom:
+            - configMapRef: { name: learn }
+            - secretRef: { name: learn-keys }
+          readinessProbe: { httpGet: { path: /api/health, port: 8080 } }
+          livenessProbe: { httpGet: { path: /api/health, port: 8080 }, initialDelaySeconds: 10 }
+          resources: { requests: { cpu: 100m, memory: 192Mi }, limits: { memory: 384Mi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: learn }
+spec:
+  selector: { app: learn }
+  ports: [{ port: 80, targetPort: 8080 }]
