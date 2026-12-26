@@ -24,6 +24,7 @@ java -jar server/target/learn-server.jar config/learn.properties
 | [AI tools](docs/ai-tools.md) | Working on this with Codex, Gemini, Copilot or another tool |
 | [Specs](specs/) | [Product](specs/product.md), [decisions](specs/decisions.md), [AI](specs/ai.md), [content](specs/content-model.md), [roles](specs/roles-and-permissions.md), [reports](specs/game-and-reports.md), [design](specs/design.md), [API](specs/api/openapi.yaml), [database](specs/database/schema.sql) |
 | [What comes next](specs/backlog.md) | |
+| [Rebuild prompt](learn-rebuild-prompt.md) | One prompt for an AI tool to rebuild the product with Spring Boot, Spring AI and React |
 | [AGENTS.md](AGENTS.md) | Rules for everyone who changes the code, people and AI tools |
 
 ## State
