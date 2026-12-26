@@ -1,0 +1,32 @@
+# Copy this file to config/learn.properties. That copy is ignored by git.
+# Every line can also be an environment variable: llm.maxTokens becomes LLM_MAX_TOKENS, and it wins over this file.
+# Keys are never read from this file. Set them in the environment. The full list is in docs/configuration.md.
+
+server.address=127.0.0.1
+server.port=8080
+
+# ---- AI. Leave llm.provider empty to run the site without AI. ----
+# openai | gemini | azure | ollama | compatible
+llm.provider=
+# The model name exactly as your supplier writes it
+llm.model=
+
+# OpenAI:       llm.provider=openai      key in OPENAI_API_KEY
+# Gemini:       llm.provider=gemini      key in GEMINI_API_KEY
+# Azure OpenAI: llm.provider=azure       key in AZURE_OPENAI_API_KEY   and azure.baseUrl=https://NAME.openai.azure.com/openai/v1
+# Ollama:       llm.provider=ollama      no key
+# Others:       llm.provider=compatible  key in LLM_API_KEY            and compatible.baseUrl=https://your-llm-service/v1
+
+# A smaller, cheaper model for quick answers. Tasks: coach, review, create, check
+# llm.model.coach=
+# llm.model.check=
+# A task can also use another supplier:
+# llm.provider.coach=gemini
+
+# ---- Limits ----
+llm.maxPerPersonPerDay=60
+llm.maxTokens=8000
+llm.timeoutSeconds=120
+
+# When a sign-in proxy stands in front of this server, name the header that holds the user:
+# auth.header=X-Forwarded-User
