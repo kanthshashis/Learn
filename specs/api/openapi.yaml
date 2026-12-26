@@ -1,0 +1,94 @@
+openapi: 3.1.0
+info:
+  title: Learn API
+  version: 0.1.0
+  description: |
+    Paths marked `x-status: working` exist in server/. Paths marked `x-status: planned` are the contract for the database step.
+    A test must exist for each path before its status changes.
+servers: [{ url: / }]
+paths:
+  /api/health:
+    get:
+      x-status: working
+      summary: Is the server running
+      responses: { '200': { description: Yes, content: { application/json: { schema: { type: object, properties: { ok: { type: boolean } } } } } } }
+  /api/ai/health:
+    get:
+      x-status: working
+      summary: Is an AI supplier set. It does not call the supplier
+      responses:
+        '200':
+          description: The site shows its AI parts when ok is true
+          content:
+            application/json:
+              schema: { type: object, required: [ok, provider, model], properties: { ok: { type: boolean }, provider: { type: string }, model: { type: string } } }
+  /api/ai/chat:
+    post:
+      x-status: working
+      summary: Ask the model
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [messages]
+              properties:
+                task: { type: string, enum: [coach, review, create, check], default: coach }
+                json: { type: boolean, description: The answer should be JSON }
+                messages:
+                  type: array
+                  minItems: 1
+                  maxItems: 40
+                  items: { type: object, required: [role, content], properties: { role: { type: string, enum: [user, assistant] }, content: { type: string } } }
+      responses:
+        '200': { description: The answer. The text can be empty, content: { application/json: { schema: { type: object, required: [text], properties: { text: { type: string } } } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '415': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '502': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/me:
+    get: { x-status: planned, summary: 'Name, team, role and permissions of the signed-in person', responses: { '200': { description: OK } } }
+  /api/me/progress:
+    get: { x-status: planned, summary: Own answers. Only for the person, responses: { '200': { description: OK } } }
+    put: { x-status: planned, summary: Save own answers, responses: { '204': { description: Saved } } }
+  /api/activity:
+    post: { x-status: planned, summary: 'Record that something happened, never whether it was right', responses: { '204': { description: Saved } } }
+  /api/settings:
+    get: { x-status: planned, summary: Site settings that every person needs, responses: { '200': { description: OK } } }
+    put: { x-status: planned, summary: Change settings. Permission settings or ai, responses: { '204': { description: Saved } } }
+  /api/content:
+    get: { x-status: planned, summary: Published content. Authors also get drafts, responses: { '200': { description: OK } } }
+    post: { x-status: planned, summary: Create a draft. Permission edit, responses: { '201': { description: Created } } }
+  /api/content/{id}:
+    parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+    put: { x-status: planned, summary: Save a draft with its revision, responses: { '200': { description: Saved }, '409': { description: Someone saved a newer one } } }
+  /api/content/{id}/{step}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: step, in: path, required: true, schema: { type: string, enum: [submit, approve, return, archive] } }
+    post: { x-status: planned, summary: Move content. The author can't approve, responses: { '204': { description: Done }, '403': { description: Not allowed } } }
+  /api/assignments:
+    get: { x-status: planned, summary: Assignments for my team, responses: { '200': { description: OK } } }
+    post: { x-status: planned, summary: Assign learning. Permission assign, responses: { '201': { description: Created } } }
+  /api/reports/teams/{id}:
+    parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+    get: { x-status: planned, summary: Team report. Own team only for a lead, responses: { '200': { description: OK }, '404': { description: Unknown or fewer than five people } } }
+  /api/reports/organisation:
+    get: { x-status: planned, summary: Organisation report. Permission org, responses: { '200': { description: OK } } }
+  /api/people:
+    get: { x-status: planned, summary: People and roles. Permission people, responses: { '200': { description: OK } } }
+  /api/people/{id}:
+    parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+    patch: { x-status: planned, summary: Change team or role. Written to the audit log, responses: { '204': { description: Saved } } }
+  /api/audit:
+    get: { x-status: planned, summary: Audit log. Permission settings, responses: { '200': { description: OK } } }
+components:
+  responses:
+    Error:
+      description: A short code. specs/ai.md explains each one
+      content: { application/json: { schema: { type: object, required: [error], properties: { error: { type: string } } } } }
