@@ -9,4 +9,4 @@
 
 Courses link to outside sources. They do not copy them.
 
-This repository has no licence of its own yet. The owner decides whether it stays internal.
+The licence of this repository itself is in `LICENSE` (Apache License).
