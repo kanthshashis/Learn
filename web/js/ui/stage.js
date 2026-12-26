@@ -1,0 +1,102 @@
+/* What each unsafe case does, step by step: [actor, what happens, state, harm] */
+const REPLAY = {
+  0: {
+    a: ['Customer A', 'Customer B'],
+    s: 'Coupon',
+    from: 'Unused',
+    steps: [
+      [0, 'Reads the coupon', 'Unused'],
+      [1, 'Reads the coupon too', 'Unused'],
+      [0, 'Marks it used, gets the discount, commits', 'Used'],
+      [1, 'Still remembers "unused"', 'Used'],
+      [1, 'Marks it used again, gets the discount', 'Used twice', 1],
+    ],
+    end: 'One coupon. Two discounts.',
+  },
+  1: {
+    a: ['The old line', 'The new line'],
+    s: 'Order status',
+    from: 'PAID',
+    steps: [
+      [0, 'Releases the invoice', 'PAID'],
+      [1, 'Releases the invoice', 'PAID'],
+      [0, 'Throws a NullPointerException', 'null', 1],
+      [1, 'Skips the invoice quietly', 'null'],
+    ],
+    end: 'Correct, but quieter. Ask whether null should ever happen.',
+  },
+  2: {
+    a: ['Customer of company A', 'Server'],
+    s: 'Check made',
+    from: 'Logged in',
+    steps: [
+      [0, 'Opens its own invoice', 'Logged in'],
+      [1, 'Sends the invoice', 'Logged in'],
+      [0, 'Asks for the next number', 'Logged in'],
+      [1, 'Never asks whose invoice it is', 'Logged in', 1],
+      [1, "Sends company B's invoice", 'Data leaked', 1],
+    ],
+    end: 'Logged in is not the same as allowed.',
+  },
+  3: {
+    a: ['Migration', 'Checkout'],
+    s: 'Payment table',
+    from: 'Open',
+    steps: [
+      [0, 'Starts to build the index', 'Writes blocked'],
+      [1, 'Reads old payments. Works', 'Writes blocked'],
+      [1, 'Saves a new payment. Waits', 'Writes blocked', 1],
+      [1, 'About 300 more arrive each second', 'Queue grows', 1],
+      [0, 'Finishes the index', 'Open'],
+    ],
+    end: 'No payment is saved until the index is ready.',
+  },
+  4: {
+    a: ['Instance 1', 'Instance 2'],
+    s: 'Rates in memory',
+    from: 'Old',
+    steps: [
+      [0, 'Fetches the rates', '1 new, 1 old'],
+      [1, 'Fetches the rates for itself', 'Both new'],
+      [0, 'Swaps the whole map in one move', 'Both new'],
+      [1, 'Does the same a minute later', 'Both new'],
+    ],
+    end: 'Three instances make about 180 calls an hour. The limit is 1,000.',
+  },
+  5: {
+    a: ['Order service', 'Customer'],
+    s: 'Order',
+    from: 'Packed',
+    steps: [
+      [0, 'Sends the "shipped" message', 'Packed'],
+      [1, 'Reads the email: "It is on its way"', 'Packed'],
+      [0, 'Tries to reduce the stock. Not enough', 'Failed', 1],
+      [0, 'Rolls the database back', 'Not shipped', 1],
+    ],
+    end: 'The database can undo its work. The email cannot be unsent.',
+  },
+  6: {
+    a: ['India', 'Server on UTC'],
+    s: 'Date',
+    from: '2 January',
+    steps: [
+      [0, 'It is 00:30 on 2 January. A loan was due on 1 January', '2 January'],
+      [1, 'Reads its own clock: 19:00', '1 January'],
+      [1, 'Is 1 January after 1 January? No', '1 January', 1],
+      [0, 'The overdue loan is missed today', 'A day late', 1],
+    ],
+    end: 'Right code, wrong clock.',
+  },
+  7: {
+    a: ['Our service', 'Rate provider'],
+    s: 'Attempt',
+    from: '1 of 3',
+    steps: [
+      [0, 'Asks for a rate', '1 of 3'],
+      [1, 'Takes too long', '1 of 3'],
+      [0, 'Waits 200 ms, asks again', '2 of 3'],
+      [1, 'Answers', 'Done'],
+    ],
+    end: 'Reading twice changes nothing, and it stops after three.',
+  },
+};

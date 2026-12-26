@@ -1,0 +1,14 @@
+# secrets and local settings
+.env
+config/learn.properties
+# builds and tests
+server/target/
+__pycache__/
+.pytest_cache/
+node_modules/
+test-results/
+# editors
+.idea/
+.vscode/
+*.iml
+.DS_Store
