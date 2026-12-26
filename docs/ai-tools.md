@@ -35,4 +35,6 @@ Their ideas are in the specs. Install them yourself if you want them.
 | https://github.com/uxkin/agent (web design system) | Choosing a design direction | MIT |
 | https://github.com/GarethManning/education-agent-skills (discussion protocols) | Team sessions | CC BY-SA 4.0 |
 | https://github.com/heydamir/unslop by Damir Sokolovsky (removing the AI look) | The design of today | CC BY 4.0 |
+| https://github.com/nutlope/hallmark (design rules and checker) | The tour | MIT |
+| https://github.com/CloudAI-X/threejs-skills | The 3D desk | MIT |
 | Product brainstorming, interface design and chart design guides that came with the tool used at the time | Product decisions, look, reports | Not ours to copy |

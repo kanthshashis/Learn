@@ -55,7 +55,7 @@ def test_through_the_server(visit, name, key, words):
                 break
             except OSError:
                 time.sleep(0.2)
-        s = visit(ai=False, url=url)
+        s = visit(ai=False, url=url + "#home")
         s.page.wait_for_selector("#askb", state="visible")
         s.page.click("#askb")
         s.page.fill("#co-in", "Hi")

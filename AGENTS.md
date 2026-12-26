@@ -17,6 +17,7 @@ This file is the single source of instructions for every AI tool. Tool-specific 
 | `web/js/core/` | `store.js` (all data goes through `DB`), `ai.js` (all AI goes through `AI`) |
 | `web/js/features/` | Screens: `app.js`, `review.js`, `desk.js`, `studio.js`, `enterprise.js` |
 | `web/js/ui/` | Shared drawing helpers |
+| `web/js/scene/`, `web/vendor/` | The 3D desk and three.js. Rules in `specs/design.md` |
 | `web/content/` | The software engineering starter pack |
 | `server/` | Java 21, no runtime libraries: serves the site and passes AI requests to a supplier |
 | `specs/` | What the product must do. `specs/api` and `specs/database` hold contracts |

@@ -18,6 +18,8 @@ SIZES = {"desktop": (1440, 900), "phone": (390, 844)}
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".js": "text/javascript"}
+
     def log_message(self, *args):
         pass
 
@@ -27,7 +29,7 @@ def site():
     handler = functools.partial(Quiet, directory=str(ROOT / "web"))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    yield f"http://127.0.0.1:{server.server_port}/"
+    yield f"http://127.0.0.1:{server.server_port}/#home"
     server.shutdown()
 
 
@@ -37,6 +39,7 @@ def browser():
         # Playwright's own browser, or one that is already on the machine
         found = glob.glob("/opt/pw-browsers/chromium-*/*/chrome")
         b = p.chromium.launch(executable_path=found[0] if found else None)
+        b.with_3d = lambda: p.chromium.launch(executable_path=found[0] if found else None, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
         yield b
         b.close()
 

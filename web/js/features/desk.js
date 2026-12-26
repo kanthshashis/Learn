@@ -23,7 +23,9 @@ const DESK = (() => {
       .map((l, i) => row(l, i + 1, f ? f(i + 1) : {}))
       .join('')}</div></div>`;
   /* a sequence with two actors, joined by one line in order of time */
+  let last = null;
   const pic = p => {
+    last = p;
     let r = 2;
     const cells = p.steps
       .map(s => {
@@ -60,7 +62,7 @@ const DESK = (() => {
   };
   const thread = live => {
     const p = $1('.pic');
-    if (!p) return;
+    if (!p || SPACE.show(p, last, live)) return;
     const svg = $1('svg', p);
     svg.innerHTML = '';
     const E = $$('.sp', p),
@@ -121,6 +123,11 @@ const DESK = (() => {
     }
   });
   document.fonts && document.fonts.ready.then(() => thread());
-  const fromReplay = p => ({ a: p.a, steps: p.steps.map(x => ({ w: x[0], t: x[1], s: `${p.s}: ${x[2]}`, bad: x[3] })) });
+  const fromReplay = p => ({
+    a: p.a,
+    s: p.s,
+    from: p.from,
+    steps: p.steps.map(x => ({ w: x[0], t: x[1], s: `${p.s}: ${x[2]}`, bad: x[3] })),
+  });
   return { sheet, row, pic, thread, fall, fromReplay, calm };
 })();

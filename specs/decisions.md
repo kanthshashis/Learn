@@ -20,3 +20,4 @@ Settled points and the reason. To reopen one, bring a new fact. Add new decision
 | 14 | Gemini is called in its own format, others in the chat completions format | Google recommends its own format for new code. Most other services accept chat completions |
 | 15 | One `AGENTS.md` for all AI tools. Copies for each tool are generated | Several instruction files drift apart |
 | 16 | Design: a reviewer's desk. One accent, a yellow marker, and code as the only rich object. Home opens with today's change | The owner asked for a design that does not look AI-made. This look comes from what the product does |
+| 17 | 3D only for the tour and the result of a case. three.js is in the repository as one file | The owner asked for a 3D website. Earlier 3D decoration was rejected as childish, so here it must explain the bug |

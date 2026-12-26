@@ -20,6 +20,7 @@ Plain scripts, loaded in order by `web/index.html`. Each file makes one global o
 | `js/core/ai.js` | `AI` | Connection to the model, filter for secrets, limits, coach |
 | `content/*.js` | `COURSES`, `CASES`, `FRIDAYS`... | Starter pack |
 | `js/ui/kit.js`, `js/ui/stage.js` | `KIT`, `REPLAY` | Helpers for course pages, and step-by-step pictures |
+| `js/ui/space.js` | `SPACE` | Decides between the 3D and the flat picture, and loads `js/scene/world.js` |
 | `js/features/review.js` | `TRIAL` | Prompts and rules of "Review a change" |
 | `js/features/desk.js` | `DESK` | Code sheets and pictures of what happens |
 | `js/features/studio.js` | `STUDIO(X)` | Content studio |

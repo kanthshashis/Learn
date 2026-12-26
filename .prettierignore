@@ -3,3 +3,4 @@ web/content/catalog.js
 *.md
 *.yml
 *.yaml
+web/vendor/

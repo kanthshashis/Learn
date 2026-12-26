@@ -34,6 +34,14 @@ Instrument Sans for text, JetBrains Mono for code and small numbers. Both are in
 ## Icons
 Lucide, 18 px, line 1.5, in the colour of the text beside them. They are symbols inside `web/index.html`. Use `ic('name')`, and add a symbol before you use a new name.
 
+## The 3D desk
+Used in two places only, because there it explains something:
+- **The tour** (`#tour`), which is the first screen of a first visit. Scrolling plays one bug from start to fix. The person decides before the story starts.
+- **The result of a case.** The steps are laid on a desk in order of time, with the shared thing between the two sides. People can play, step and turn it, or choose the flat picture. The choice is kept.
+
+Rules: the same objects as the page (code sheet, marker, tickets), real words on them, soft light, no effects. Never on a reading page, in a report or in administration. Every word is also in the page as text. It draws only while something moves, loads only when needed (about 150 KB compressed), and gives way to the flat picture when 3D is not possible. With reduced motion, it jumps between steps.
+Code: `web/js/scene/world.js` (the scenes), `web/js/ui/space.js` (when to use them), `web/vendor/three.js` (made from `tools/three-entry.js`).
+
 ## Do not use
 Coloured tiles behind icons, a colour for each section, coloured edges on cards, greetings as titles, buttons that float over content, emoji, gradients, glass or glow, robot images, labels in capitals, or animation that runs by itself.
 

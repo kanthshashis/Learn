@@ -914,7 +914,38 @@ ${card1('Is it working?', `<p class="soft">These pass marks were set before the 
       ],
     ],
   ];
+  const TOUR = {
+    line: 4,
+    code: [
+      '@Transactional',
+      'public void book(long seatId, long userId) {',
+      '    Seat seat = seats.findById(seatId).orElseThrow();',
+      '    if (!seat.isFree()) throw new SeatTaken(seatId);',
+      '    seat.setOwner(userId);',
+      '    payments.charge(userId, seat.getPrice());',
+      '}',
+    ],
+    fix: [
+      '@Modifying',
+      '@Query("update Seat s set s.owner = :user "',
+      '     + "where s.id = :seat and s.owner is null")',
+      'int claim(long seat, long user);',
+      '',
+      '// 1: the seat is yours',
+      '// 0: someone was faster',
+    ],
+  };
   const PAGES = {
+    tour: () => {
+      const part = (h, p, more = '') => `<section><div><h2>${h}</h2><p>${p}</p>${more}</div></section>`,
+        n = allCases().filter(x => !isOwn(x[0])).length;
+      return `<div class="tour"><header><b class="logo"><span class="bn"></span></b><a class="b w" href="#home">Open ${esc(DB.get('org').product)}</a></header><div class="tst"></div>
+<section><div><h1 tabindex="-1">Would you merge this change?</h1><p>Seven lines that sell a seat.</p><pre class="peek"><code>${KIT.hl(TOUR.code.join('\n'))}</code></pre><div class="row"><button class="b" data-a="tour1" data-v="A">Approve</button><button class="b w" data-a="tour1" data-v="B">Block it</button></div></div></section>
+${part('Two people want seat 12A', 'Both requests reach line 4 at the same moment. Both read the same answer: free.')}
+${part('One seat, sold twice', 'The check and the sale are two steps. Another request fits between them.', '<p class="tsay"></p>')}
+${part('One step closes the gap', 'The database claims the seat only if it is still free. The second buyer gets a clear no.')}
+${part('Decide first. Then see what breaks', `${n} cases and ${COURSES.length} courses, and the incidents of your own team.`, `<div class="row"><a class="b" href="#home">Decide today's change</a><a class="b w" href="#courses">See the courses</a></div>`)}</div>`;
+    },
     home: () => {
       const k = todayCase(),
         D = due().length,
@@ -1085,7 +1116,8 @@ ${card1(
 
   /* ---- routing ---- */
   const draw = keep => {
-    const h = location.hash.slice(1) || 'home',
+    /* the first visit starts with the tour */
+    const h = location.hash.slice(1) || (S.tour ? 'home' : 'tour'),
       m = h.match(/^([a-z]+)(?:-(\w+))?$/),
       c = m && !Object.hasOwn(PAGES, h) && course(m[1]),
       k = c && m[2];
@@ -1141,8 +1173,14 @@ ${card1(
       html = PAGES[top]();
       if (html === null) return wait(load(course(play.ids[play.i || 0].split('-')[0])));
     }
+    document.body.classList.toggle('intour', top === 'tour');
+    SPACE.off = !!S.flat;
     $('main').innerHTML = html;
     dress(keep);
+    if (top === 'tour') {
+      const t = document.querySelector('.tour');
+      SPACE.tour(t.querySelector('.tst'), { ...TOUR, at: () => Math.min(4, Math.max(0, scrollY / innerHeight)) });
+    }
     {
       navOn = { today: 'cases' }[top] || top;
       document.body.dataset.sec =
@@ -1186,6 +1224,10 @@ ${card1(
   let cur = null,
     navOn = 'home';
   addEventListener('hashchange', () => {
+    if (!S.tour && location.hash !== '#tour') {
+      S.tour = 1;
+      save();
+    }
     document.body.classList.remove('nav');
     $('pop').hidden = true;
     pick = {};
@@ -1979,7 +2021,18 @@ ${src.slice(0, 14000)}
     else if (a === 'airep') makeReplay(v, b);
     else if (a === 'aiex') checkEx(v, b);
     else if (a === 'rplay') DESK.thread(true);
-    else if (a === 'gut') {
+    else if (a === 'w3') {
+      if (v !== 'swap') return SPACE.move(v);
+      S.flat = S.flat ? 0 : 1;
+      SPACE.off = !!S.flat;
+      save();
+      DESK.thread(true);
+    } else if (a === 'tour1') {
+      play.t1 = v;
+      document.querySelector('.tsay').textContent =
+        v === 'A' ? 'You approved it. Now you know what to look for.' : 'You blocked it. Could you have said exactly why?';
+      document.querySelectorAll('.tour section')[1].scrollIntoView({ behavior: DESK.calm.matches ? 'auto' : 'smooth' });
+    } else if (a === 'gut') {
       play.g = v || undefined;
       delete play.p;
       const dk = document.querySelector('.dec').dataset.k,
