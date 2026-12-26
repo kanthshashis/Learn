@@ -76,4 +76,5 @@ Keep the last jar and `web/` folder, or the last image tag. To update, replace b
 - `/api/health` for uptime
 
 ## What was tested
-Java build and server, all settings for the five supplier kinds against stand-ins, and the site in a browser at two sizes. **Not run yet:** the Docker image, compose, Kubernetes, nginx and systemd files, the Maven build and the CI workflow, because the machine where this was written had no access to them. Expect a small correction there, and change this line when they have run.
+On GitHub, for each push: the Maven build, the server tests with stand-ins for the five supplier kinds, the site in a browser at two sizes, and the build of the Docker image.
+**Not run yet:** a real AI supplier, and the compose, Kubernetes, nginx and systemd files. Expect a small correction there, and change this line when they have run.
